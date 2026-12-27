@@ -4,6 +4,7 @@ import { FaLinkedinIn, FaGithub, FaInstagram, FaPinterestP, FaRegUser, FaRegComm
 import { MdOutlineMail } from "react-icons/md";
 import useInView from "../hooks/useInView";
 import "../styles/reveal.css";
+import "./SectionHeading.css";
 import "./Contact.css";
 
 // EmailJS settings (same ones your old portfolio used).
@@ -100,7 +101,7 @@ export default function Contact() {
     <section id="contact" ref={ref} className={`contact ${shown ? "in-view" : ""}`}>
       <div className="contact__inner">
         <div className="contact__intro">
-          <h2 className="rv" style={{ "--i": 0 }}>CONTACT ME</h2>
+          <h2 className="sh__title rv" style={{ "--i": 0 }}>CONTACT ME</h2>
           <p className="rv" style={{ "--i": 1 }}>
             Always open to new ideas, feedback, and meaningful connections — I&apos;m here to connect!
           </p>
