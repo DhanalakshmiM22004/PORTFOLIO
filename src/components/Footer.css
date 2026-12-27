@@ -1,0 +1,15 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px clamp(20px, 6vw, 96px);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.footer strong { color: #fff; margin-right: 14px; letter-spacing: 0.02em; }
+.footer__heart { color: #ff4d6d; margin: 0 4px; vertical-align: -1px; }

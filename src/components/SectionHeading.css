@@ -1,0 +1,22 @@
+.sh { text-align: center; }
+.sh__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  max-width: 820px;
+  margin: 0 auto;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.sh__title::before,
+.sh__title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent));
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+.sh__title::after { background: linear-gradient(270deg, transparent, var(--accent)); }
+.sh__sub { margin-top: 10px; font-size: 0.95rem; color: var(--muted); }

@@ -1,0 +1,140 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 40px;
+  padding: 120px clamp(20px, 6vw, 96px) 90px;
+  overflow-x: clip; /* the picture starts off to the side, so don't let it widen the page */
+}
+
+/* ---------- left content ---------- */
+.hero__content { position: relative; z-index: 1; padding-left: 0; }
+
+
+.hero__hi { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 400; margin-bottom: 6px; }
+.hero__title {
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  line-height: 1.14;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.hero__text {
+  max-width: 54ch;
+  margin-top: 20px;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.hero__actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 30px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 30px;
+  border-radius: 999px;
+  font-weight: 600; font-size: 0.97rem;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.btn--primary { color: #000; background: var(--accent); box-shadow: 0 0 28px var(--accent-glow); }
+.btn--primary:hover { box-shadow: 0 0 38px var(--accent-glow); }
+.btn--outline { border: 1px solid rgba(255, 255, 255, 0.85); color: #fff; }
+.btn--outline:hover { background: rgba(255, 255, 255, 0.1); }
+.btn:hover { transform: translateY(-2px); }
+
+.hero__socials { display: flex; gap: 14px; margin-top: 28px; list-style: none; }
+.hero__socials a {
+  display: grid; place-items: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  font-size: 1.1rem;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.hero__socials a:hover { background: rgba(255, 255, 255, 0.14); border-color: var(--accent); box-shadow: 0 0 14px var(--accent-glow); }
+
+/* ---------- right side illustration ---------- */
+.hero__art { position: relative; display: grid; place-items: center; }
+/* soft black backing so no wave line ever shows through the laptop picture */
+.hero__art-inner::before {
+  content: "";
+  position: absolute;
+  inset: 4% -2%;
+  background: radial-gradient(closest-side, #000 62%, rgba(0, 0, 0, 0) 100%);
+}
+.hero__art-inner { position: relative; }
+.hero__art img {
+  position: relative;
+  width: min(100%, 600px);
+  height: auto;
+  animation: float 7s ease-in-out infinite;
+}
+@keyframes float { 50% { transform: translateY(-10px); } }
+
+/* ---------- rotating role (right to left) ---------- */
+.web { display: inline-block; margin-right: 0.26em; }
+.role { display: inline-block; }
+.web-role { display: inline-block; white-space: nowrap; }
+.hero__role-line { white-space: nowrap; }
+/* room below the gradient words so the tail of "g" is not cut off */
+.hero__title .silver { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.role-slot { display: inline-grid; }
+.role-slot > span { grid-area: 1 / 1; justify-self: start; }
+.role-sizer { visibility: hidden; }
+.role.is-entering { animation: roleIn 0.45s ease both; }
+.role.is-leaving { animation: roleOut 0.45s ease both; }
+@keyframes roleIn {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes roleOut {
+  to { opacity: 0; transform: translateX(-28px); }
+}
+
+/* ---------- scroll-down button ---------- */
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  animation: nudge 2.4s ease-in-out infinite;
+}
+@keyframes nudge { 50% { transform: translateY(6px); } }
+
+@media (max-width: 860px) {
+  /* text first so the name is on screen straight away, picture below it */
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 28px;
+    padding: 104px clamp(20px, 6vw, 96px) 56px;
+  }
+  /* sized from the screen width so "& I AM Web Developer" always fits on one line */
+  .hero__title { font-size: min(2.8rem, calc((100vw - 2 * clamp(20px, 6vw, 96px) - 12px) / 10.8)); }
+  .hero__hi { font-size: 1.25rem; }
+  .hero__text { font-size: 0.97rem; max-width: none; }
+  .hero__art img { width: min(88%, 400px); }
+  .hero__scroll { display: none; }
+
+  /* soft dark cushion behind the text so wave lines never cut through the words */
+  .hero__content::before {
+    content: "";
+    position: absolute;
+    inset: -28px -18px;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.78) 55%, rgba(0, 0, 0, 0) 100%);
+  }
+}
+@media (max-width: 420px) {
+  .hero__actions { gap: 12px; }
+  .btn { padding: 12px 24px; }
+  .hero__socials { gap: 10px; }
+  .hero__socials a { width: 40px; height: 40px; }
+}
+

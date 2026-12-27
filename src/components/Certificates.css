@@ -1,0 +1,153 @@
+.certs {
+  padding: 80px clamp(20px, 5vw, 80px) 50px;
+  scroll-margin-top: 40px;
+}
+.certs__row {
+  max-width: 1240px;
+  margin: 36px auto 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+}
+.certs__arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.certs__arrow:hover { background: rgba(255, 255, 255, 0.14); box-shadow: 0 0 16px var(--glow); }
+
+/* smooth sliding between positions */
+.certs__viewport { overflow: hidden; padding: 16px 8px; margin: -16px -8px; }
+.certs__track {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+  transition: transform 0.7s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.certs__slot { flex: 0 0 auto; min-width: 0; aspect-ratio: 4 / 3; }
+.certs__reveal { height: 100%; }
+
+/* the whole certificate is shown (contain), never cropped */
+.certs__card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: var(--glass-shadow);
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.certs__card:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 26px rgba(255, 255, 255, 0.25), var(--glass-shadow);
+}
+.certs__card img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
+.certs__zoom {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  font-size: 0.85rem;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.certs__card:hover .certs__zoom,
+.certs__card:focus-visible .certs__zoom { opacity: 1; }
+
+.certs__card--empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: default;
+  font-size: 1rem;
+}
+.certs__card--empty svg { font-size: 1.9rem; }
+.certs__card--empty:hover { transform: none; }
+
+.certs__dots { display: flex; justify-content: center; gap: 12px; margin-top: 28px; }
+.certs__dots button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.certs__dots button.is-active { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
+
+/* ---------- full-size viewer ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(6px);
+  animation: lightboxIn 0.25s ease;
+}
+@keyframes lightboxIn { from { opacity: 0; } }
+.lightbox figure { max-width: min(1100px, 82vw); text-align: center; }
+.lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 78vh;
+  margin: 0 auto;
+  border-radius: 12px;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
+}
+.lightbox figcaption { margin-top: 14px; color: var(--muted); font-size: 0.95rem; }
+.lightbox__empty { padding: 80px 120px; border: 1px dashed rgba(255, 255, 255, 0.4); border-radius: 12px; }
+.lightbox__close,
+.lightbox__nav {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  cursor: pointer;
+}
+.lightbox__close { position: absolute; top: 20px; right: 20px; }
+.lightbox__close:hover,
+.lightbox__nav:hover { background: rgba(255, 255, 255, 0.16); }
+
+@media (max-width: 600px) {
+  .certs__row { gap: 10px; }
+  .certs__arrow { width: 38px; height: 38px; }
+  .lightbox { gap: 8px; padding: 12px; }
+  .lightbox__nav { width: 38px; height: 38px; }
+}
+
+.certs__card .skel-img { border-radius: 10px; }
+.certs__card .skel-img img { border-radius: 0; }
