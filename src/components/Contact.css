@@ -13,7 +13,6 @@
 }
 
 .contact__intro { text-align: center; }
-.contact__intro h2 { font-size: 1.7rem; font-weight: 800; letter-spacing: 0.02em; }
 .contact__intro p { margin: 14px auto 0; max-width: 34ch; line-height: 1.7; color: var(--muted); }
 .contact__socials { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 26px; }
 .contact__socials a {
