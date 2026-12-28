@@ -13,14 +13,38 @@ import cert4 from "../assets/certificates/Certificate 4.jpg";
 import cert5 from "../assets/certificates/Certificate 5.jpg";
 import cert6 from "../assets/certificates/Certificate 6.jpg";
 
-// Change "title" and "text" to each certificate's real name and issuer.
+// Title and short line shown on each card (in the same order as the pictures).
 const CERTIFICATES = [
-  { title: "Certificate 1", text: "Certificate of completion", image: cert1 },
-  { title: "Certificate 2", text: "Certificate of completion", image: cert2 },
-  { title: "Certificate 3", text: "Certificate of completion", image: cert3 },
-  { title: "Certificate 4", text: "Certificate of completion", image: cert4 },
-  { title: "Certificate 5", text: "Certificate of completion", image: cert5 },
-  { title: "Certificate 6", text: "Certificate of completion", image: cert6 },
+  {
+    title: "Building Modern Web Applications with MERN Stack",
+    text: "Completed full-stack web development training under the EY, AICTE & Edunet Foundation Next Gen Employability Program (2024–25).",
+    image: cert1,
+  },
+  {
+    title: "MongoDB Database Admin Path (Self-Managed)",
+    text: "Earned certification in managing and maintaining self-hosted MongoDB databases through SmartBridge in March 2025.",
+    image: cert2,
+  },
+  {
+    title: "Web Development Internship",
+    text: "Completed an intensive web development internship at ISO-certified DLK Career Development in July 2024.",
+    image: cert3,
+  },
+  {
+    title: "Front End Development – HTML",
+    text: "Learned core front-end web structure and HTML fundamentals from Great Learning Academy in August 2024.",
+    image: cert4,
+  },
+  {
+    title: "MongoDB Node.js Developer Path",
+    text: "Built practical skills integrating MongoDB with Node.js applications through SmartBridge in September 2024.",
+    image: cert5,
+  },
+  {
+    title: "Dreams of Skill Development",
+    text: "Completed a skill development course conducted by the Department of Computer Science at Dr. MGR – Janaki College (2023–24).",
+    image: cert6,
+  },
 ];
 
 const perViewNow = () => (window.innerWidth >= 900 ? 3 : window.innerWidth >= 600 ? 2 : 1);
@@ -88,7 +112,6 @@ export default function Certificates() {
                 <div className="certs__reveal rv-up" style={{ "--i": (i % perView) + 2 }}>
                   <button type="button" className="ccard" tabIndex={onPage ? 0 : -1} onClick={() => setOpen(i)}>
                     <span className="ccard__media">
-                      <span className="ccard__num">{String(i + 1).padStart(2, "0")}</span>
                       <span className="ccard__image"><SkeletonImage src={image} alt={title} /></span>
                     </span>
                     <span className="ccard__body">
@@ -105,9 +128,6 @@ export default function Certificates() {
       </div>
 
       <div className="certs__nav">
-        <button type="button" className="certs__arrow" aria-label="Previous certificates" onClick={() => goPage(current - 1)}>
-          <FaChevronLeft aria-hidden="true" />
-        </button>
         <div className="certs__dots">
           {Array.from({ length: pages }, (_, p) => (
             <button
@@ -120,9 +140,6 @@ export default function Certificates() {
             />
           ))}
         </div>
-        <button type="button" className="certs__arrow" aria-label="Next certificates" onClick={() => goPage(current + 1)}>
-          <FaChevronRight aria-hidden="true" />
-        </button>
       </div>
 
       {/* rendered on <body> so the navbar can never cover the buttons */}

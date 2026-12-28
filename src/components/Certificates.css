@@ -35,8 +35,7 @@
   border-color: rgba(255, 255, 255, 0.65);
   box-shadow: 0 0 24px rgba(255, 255, 255, 0.16);
 }
-.ccard__media { display: block; position: relative; padding: 34px 14px 14px; background: rgba(255, 255, 255, 0.05); }
-.ccard__num { position: absolute; top: 10px; left: 14px; font-size: 0.82rem; font-weight: 600; }
+.ccard__media { display: block; position: relative; padding: 14px; background: rgba(255, 255, 255, 0.05); }
 .ccard__image { display: block; aspect-ratio: 16 / 10; }
 .ccard__image img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .ccard__body { display: flex; flex-direction: column; flex: 1; gap: 6px; padding: 16px 18px 14px; }
@@ -54,25 +53,13 @@
 .ccard__link svg { transition: transform 0.25s ease; }
 .ccard:hover .ccard__link svg { transform: translateX(4px); }
 
-/* large arrows and dots under the cards */
+/* dots under the cards: small to look at, large to tap */
 .certs__nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 22px; }
-.certs__arrow {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  color: #fff;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  border-radius: 50%;
-  cursor: pointer;
-}
-.certs__arrow:hover { background: rgba(255, 255, 255, 0.14); }
 .certs__dots { display: flex; }
 .certs__dots button {
   display: grid;
   place-items: center;
-  width: 30px;
+  width: 40px;
   height: 44px;
   background: transparent;
   border: 0;
@@ -136,7 +123,6 @@
 @media (max-width: 599px) {
   .certs__slot { flex-basis: 100%; }
   .certs__dots button { width: 24px; }
-  .certs__nav { gap: 10px; }
 }
 @media (max-width: 560px) {
   .viewer__bar { width: 100%; gap: 8px; }

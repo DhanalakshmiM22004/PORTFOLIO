@@ -18,7 +18,7 @@ const shotFor = (name) => {
 
 // >>> Your projects <<<
 // shot: image file name (without extension).   github / live: paste a link, or "" to hide the button.
-// Live Demo is shown for every project that has a link.
+// The Live button is shown for every project that has a link.
 const PROJECTS = [
   {
     title: "ELYVORAQ – Event Management System",
@@ -102,7 +102,7 @@ function ProjectCard({ project, index }) {
               <div className="project__links">
                 {live && (
                   <a href={live} target="_blank" rel="noreferrer" className="project__btn project__btn--solid">
-                    Live Demo <FaExternalLinkAlt aria-hidden="true" />
+                    Live <FaExternalLinkAlt aria-hidden="true" />
                   </a>
                 )}
                 {github && (
