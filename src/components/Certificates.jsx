@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { FaChevronLeft, FaChevronRight, FaTimes, FaExpand } from "react-icons/fa";
+import { FaChevronLeft, FaChevronRight, FaTimes, FaArrowRight } from "react-icons/fa";
 import useInView from "../hooks/useInView";
 import SectionHeading from "./SectionHeading";
 import SkeletonImage from "./SkeletonImage";
@@ -13,23 +13,37 @@ import cert4 from "../assets/certificates/Certificate 4.jpg";
 import cert5 from "../assets/certificates/Certificate 5.jpg";
 import cert6 from "../assets/certificates/Certificate 6.jpg";
 
-// Change "title" to the real certificate name if you like.
+// Change "title" and "text" to each certificate's real name and issuer.
 const CERTIFICATES = [
-  { title: "Certificate 1", image: cert1 },
-  { title: "Certificate 2", image: cert2 },
-  { title: "Certificate 3", image: cert3 },
-  { title: "Certificate 4", image: cert4 },
-  { title: "Certificate 5", image: cert5 },
-  { title: "Certificate 6", image: cert6 },
+  { title: "Certificate 1", text: "Certificate of completion", image: cert1 },
+  { title: "Certificate 2", text: "Certificate of completion", image: cert2 },
+  { title: "Certificate 3", text: "Certificate of completion", image: cert3 },
+  { title: "Certificate 4", text: "Certificate of completion", image: cert4 },
+  { title: "Certificate 5", text: "Certificate of completion", image: cert5 },
+  { title: "Certificate 6", text: "Certificate of completion", image: cert6 },
 ];
 
+const perViewNow = () => (window.innerWidth >= 900 ? 3 : window.innerWidth >= 600 ? 2 : 1);
+
 export default function Certificates() {
+  const [perView, setPerView] = useState(perViewNow);
+  const [page, setPage] = useState(0);
   const [ref, shown] = useInView(0.2);
   const [open, setOpen] = useState(null); // index of the certificate shown full-size
   const touchStart = useRef(null);
   const total = CERTIFICATES.length;
   const step = (d) => setOpen((i) => (i + d + total) % total);
   const active = open !== null ? CERTIFICATES[open] : null;
+
+  useEffect(() => {
+    const onResize = () => setPerView(perViewNow());
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  const pages = Math.ceil(total / perView);
+  const current = Math.min(page, pages - 1);
+  const goPage = (p) => setPage((p + pages) % pages); // wraps around
 
   // viewer: Esc closes, arrow keys move, page scroll is locked
   useEffect(() => {
@@ -50,10 +64,10 @@ export default function Certificates() {
 
   // swipe left / right on phones
   const onTouchStart = (e) => { touchStart.current = e.touches[0].clientX; };
-  const onTouchEnd = (e) => {
+  const swipeEnd = (e, move) => {
     if (touchStart.current === null) return;
     const moved = e.changedTouches[0].clientX - touchStart.current;
-    if (Math.abs(moved) > 40) step(moved < 0 ? 1 : -1);
+    if (Math.abs(moved) > 40) move(moved < 0 ? 1 : -1);
     touchStart.current = null;
   };
 
@@ -64,19 +78,52 @@ export default function Certificates() {
         subtitle="Verified achievements demonstrating expertise across development technologies and tools."
       />
 
-      <ul className="certs__grid">
-        {CERTIFICATES.map(({ title, image }, i) => (
-          <li key={title} className="rv-up" style={{ "--i": (i % 3) + 2 }}>
-            <button type="button" className="cert" onClick={() => setOpen(i)} aria-label={`View ${title} full size`}>
-              <span className="cert__image"><SkeletonImage src={image} alt={title} /></span>
-              <span className="cert__bar">
-                <span>{title}</span>
-                <span className="cert__view"><FaExpand aria-hidden="true" /><span>View</span></span>
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      <div className="certs__viewport" onTouchStart={onTouchStart} onTouchEnd={(e) => swipeEnd(e, (d) => goPage(current + d))}>
+        {/* one page = the row width plus one gap */}
+        <ul className="certs__track" style={{ transform: `translateX(calc(${current} * -1 * (100% + 22px)))` }}>
+          {CERTIFICATES.map(({ title, text, image }, i) => {
+            const onPage = Math.floor(i / perView) === current;
+            return (
+              <li key={title} className="certs__slot" aria-hidden={!onPage}>
+                <div className="certs__reveal rv-up" style={{ "--i": (i % perView) + 2 }}>
+                  <button type="button" className="ccard" tabIndex={onPage ? 0 : -1} onClick={() => setOpen(i)}>
+                    <span className="ccard__media">
+                      <span className="ccard__num">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="ccard__image"><SkeletonImage src={image} alt={title} /></span>
+                    </span>
+                    <span className="ccard__body">
+                      <span className="ccard__title">{title}</span>
+                      <span className="ccard__text">{text}</span>
+                      <span className="ccard__link">View Certificate <FaArrowRight aria-hidden="true" /></span>
+                    </span>
+                  </button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div className="certs__nav">
+        <button type="button" className="certs__arrow" aria-label="Previous certificates" onClick={() => goPage(current - 1)}>
+          <FaChevronLeft aria-hidden="true" />
+        </button>
+        <div className="certs__dots">
+          {Array.from({ length: pages }, (_, p) => (
+            <button
+              type="button"
+              key={p}
+              aria-label={`Show page ${p + 1}`}
+              aria-current={p === current}
+              className={p === current ? "is-active" : ""}
+              onClick={() => goPage(p)}
+            />
+          ))}
+        </div>
+        <button type="button" className="certs__arrow" aria-label="Next certificates" onClick={() => goPage(current + 1)}>
+          <FaChevronRight aria-hidden="true" />
+        </button>
+      </div>
 
       {/* rendered on <body> so the navbar can never cover the buttons */}
       {active && createPortal(
@@ -91,7 +138,7 @@ export default function Certificates() {
             alt={active.title}
             onClick={(e) => e.stopPropagation()}
             onTouchStart={onTouchStart}
-            onTouchEnd={onTouchEnd}
+            onTouchEnd={(e) => swipeEnd(e, step)}
           />
 
           <div className="viewer__bar" onClick={(e) => e.stopPropagation()}>

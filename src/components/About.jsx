@@ -28,13 +28,16 @@ export default function About() {
             ABOUT ME
           </p>
           <h2 className="about__title rv" style={{ "--i": 3 }}>
-            Turning ideas into <span className="silver">web experiences</span>
+            Beyond Code, <span className="silver">Into Creativity</span>
           </h2>
           <div className="about__text rv" style={{ "--i": 4 }}>
             <p>
               Computer Science graduate from Dr. M.G.R. Janaki College with MERN
               Stack internship experience. I enjoy building responsive,
-              user-friendly web applications and learning new technologies.
+              user-friendly web applications that turn ideas into clean,
+              interactive interfaces. I love learning new technologies and
+              improving my skills to create modern, efficient and scalable
+              solutions.
             </p>
           </div>
 
