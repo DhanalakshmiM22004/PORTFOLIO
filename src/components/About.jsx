@@ -28,19 +28,13 @@ export default function About() {
             ABOUT ME
           </p>
           <h2 className="about__title rv" style={{ "--i": 3 }}>
-            Hello, I&apos;m <span className="silver">Dhanalakshmi Maran</span>
+            Turning ideas into <span className="silver">web experiences</span>
           </h2>
           <div className="about__text rv" style={{ "--i": 4 }}>
             <p>
-              I am a Computer Science graduate from Dr. M.G.R. Janaki College with a
-              strong interest in web development and modern technologies.
-              I have completed internships in MERN Stack and Web Development, gaining
-              practical experience in developing responsive websites and full-stack
-              applications. I enjoy transforming ideas into interactive, user-friendly
-              web interfaces.
-              I am passionate about continuous learning, exploring new technologies, and
-              improving my development skills to create modern, efficient, and scalable
-              web solutions.
+              Computer Science graduate from Dr. M.G.R. Janaki College with MERN
+              Stack internship experience. I enjoy building responsive,
+              user-friendly web applications and learning new technologies.
             </p>
           </div>
 

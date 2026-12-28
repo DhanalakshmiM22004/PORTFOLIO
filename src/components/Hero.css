@@ -115,8 +115,8 @@
     gap: 28px;
     padding: 104px clamp(20px, 6vw, 96px) 56px;
   }
-  /* sized from the screen width so "& I AM Web Developer" always fits on one line */
-  .hero__title { font-size: min(2.8rem, calc((100vw - 2 * clamp(20px, 6vw, 96px) - 12px) / 10.8)); }
+  /* sized from the screen width so the name always fits on one line */
+  .hero__title { font-size: min(2.8rem, calc((100vw - 2 * clamp(20px, 6vw, 96px) - 12px) / 10.2)); }
   .hero__hi { font-size: 1.25rem; }
   .hero__text { font-size: 0.97rem; max-width: none; }
   .hero__art img { width: min(88%, 400px); }

@@ -61,7 +61,6 @@ export default function Hero() {
           Dhanalakshmi Maran
           <br />
           <span className="hero__role-line">
-            &amp; I AM{" "}
             <span className="web-role">
               <span className="silver web">Web</span>
               <RotatingRole />
@@ -69,7 +68,7 @@ export default function Hero() {
           </span>
         </h1>
         <p className="hero__text rv-left" style={{ "--i": 2 }}>
-          Driven by a passion for web development and emerging technologies, I am
+          Driven by a passion for web development and emerging technologies,
           committed to applying my skills to impactful projects and advancing my
           career in the tech industry.
         </p>
