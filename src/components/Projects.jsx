@@ -48,7 +48,7 @@ const PROJECTS = [
     title: "LiveNature E-Commerce Plant Store",
     subtitle: "",
     description:
-      "Developed a full-stack plant shopping platform during my MERN Stack internship at Edunet Foundation. Provides a user-friendly experience for exploring plants and eco-friendly products.",
+      "Developed a plant e-commerce website featuring product categories, user registration, login and contact functionality. Connected frontend components with backend services and MongoDB.",
     tech: ["React.js", "Node.js", "Express.js", "MongoDB"],
     type: "Internship Project",
     Icon: FaLeaf,
